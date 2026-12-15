@@ -1,7 +1,7 @@
 {
   "nom": "TODJINOU",
   "prenoms": "MAHOUNOU JULES",
-  "profil": "Développeur logiciel & designer, actuellement Lead Dev chez DATA Technologies. Je conçois et développe des produits numériques de bout en bout — de l'identité visuelle et l'UI/UX jusqu'au code, au déploiement et à la maintenance — avec un intérêt marqué pour la cybersécurité et la donnée.",
+  "profil": "Développeur logiciel & designer, actuellement Responsable du développement chez DATA Technologies. Je conçois et développe des produits numériques de bout en bout — de l'identité visuelle et l'UI/UX jusqu'au code, au déploiement et à la maintenance — avec un intérêt marqué pour la cybersécurité et la donnée.",
   "coordonnees": [
     { "icone": "lieu", "texte": "Kpota, Abomey-Calavi" },
     { "icone": "mail", "texte": "julesmahounou1@gmail.com" },
@@ -32,7 +32,7 @@
       "logo": "https://datatechnologies.bj/assets/images/logo.png",
       "postes": [
         {
-          "titre": "Lead Dev",
+          "titre": "Responsable du développement",
           "date": "2026 – aujourd'hui",
           "points": [
             "Responsable direct entre la direction et l'équipe de développement.",

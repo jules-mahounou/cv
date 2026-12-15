@@ -156,7 +156,7 @@ def build():
 {{
   "@context":"https://schema.org","@type":"Person",
   "name":"{name}","givenName":"{prenoms}","familyName":"{nom}",
-  "jobTitle":"Lead Dev — Développeur logiciel, web & mobile, designer",
+  "jobTitle":"Responsable du développement — Développeur logiciel, web & mobile, designer",
   "url":"{url}","image":"{url}assets/img/apple-touch-icon.png",
   "email":"mailto:julesmahounou1@gmail.com",
   "address":{{"@type":"PostalAddress","addressLocality":"Abomey-Calavi","addressCountry":"BJ"}},

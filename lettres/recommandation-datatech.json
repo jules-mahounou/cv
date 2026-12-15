@@ -1,0 +1,20 @@
+{
+  "expediteur": "DATA TECHNOLOGIES",
+  "expediteur_role": "Développement logiciel & data — Cotonou, Bénin",
+  "expediteur_contact": [
+    { "icone": "web",  "texte": "datatechnologies.bj" },
+    { "icone": "lieu", "texte": "Cotonou, Bénin" },
+    { "icone": "mail", "texte": "[adresse e-mail de l'entreprise]" }
+  ],
+
+  "objet": "Lettre de recommandation — TODJINOU Mahounou Jules",
+  "lieu": "Cotonou",
+  "destinataire": ["À l'attention de qui de droit"],
+  "appel": "Madame, Monsieur,",
+
+  "corps": "C'est avec grand plaisir que je recommande **TODJINOU Mahounou Jules**, qui exerce au sein de DATA TECHNOLOGIES en qualité de __Responsable du développement__ depuis [mois / année]. J'ai pu suivre son travail de près et mesurer aussi bien l'étendue de ses compétences que la qualité de son engagement.\n\nAu quotidien, Jules conçoit et développe des produits numériques **de bout en bout** — de l'identité visuelle et de l'UI/UX jusqu'au code, au déploiement et à la maintenance. Il met au service de l'équipe un large éventail de technologies (PHP, ReactJS, Node.js, NestJS, Python, C#, Kotlin) pour livrer des solutions robustes et soignées.\n\nParmi ses réalisations marquantes au sein de l'entreprise :\n\n- la **refonte complète d'iMSCP** en une plateforme d'hébergement, Arobase360 ;\n- la conception et le développement de **6 plateformes internationales** ;\n- la création de la nouvelle plateforme de la __FGA Bénin__ ;\n- des contributions concrètes en **cybersécurité et exploitation de la donnée**.\n\nAu-delà de la technique, il se distingue par son __autonomie__, son sens des responsabilités et sa capacité à piloter un projet de la conception à la livraison. [Ajoutez ici une qualité ou une situation précise qui illustre votre expérience de travail avec lui.]\n\nPour l'ensemble de ces raisons, je recommande **sans réserve** sa candidature et me tiens à votre disposition pour tout complément d'information.",
+
+  "politesse": "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+  "signataire": "[Nom du responsable]",
+  "signataire_titre": "[Fonction] — DATA TECHNOLOGIES"
+}

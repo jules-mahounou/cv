@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 LET_DIR = os.path.join(ROOT, "lettres")
 DATA = os.path.join(ROOT, "data", "cv.json")
 SITE_URL = "https://jules-mahounou.github.io/cv/"
-ROLE = "Développeur logiciel & designer · Lead Dev"
+ROLE = "Développeur logiciel & designer · Responsable du développement"
 
 MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août",
         "septembre","octobre","novembre","décembre"]
@@ -69,13 +69,26 @@ def page(cv, data, name, loc, mail, tels, ver):
     corps = fmt(data.get("corps", ""))
     politesse = data.get("politesse",
         "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.")
+    # En-tête : par défaut l'expéditeur est le titulaire du CV (lettres de
+    # motivation). Une lettre de recommandation peut surcharger l'en-tête
+    # (expediteur / expediteur_role / expediteur_contact) pour l'émettre au
+    # nom d'une entreprise ou d'un tiers.
+    lh_name = data.get("expediteur", name)
+    lh_role = data.get("expediteur_role", ROLE)
     sig = data.get("signataire", name)
     sig_t = data.get("signataire_titre", ROLE)
 
+    ICO = {"mail": "✉", "tel": "☎", "lieu": "⚲", "web": "🌐", "site": "🌐"}
     contact_bits = []
-    if mail: contact_bits.append('<span class="ic">✉</span> %s' % esc(mail))
-    if tels: contact_bits.append('<span class="ic">☎</span> %s' % esc(" · ".join(tels)))
-    if loc:  contact_bits.append('<span class="ic">⚲</span> %s' % esc(loc))
+    exp_contact = data.get("expediteur_contact")
+    if exp_contact:
+        for c in exp_contact:
+            contact_bits.append('<span class="ic">%s</span> %s'
+                                % (ICO.get(c.get("icone", ""), "•"), esc(c.get("texte", ""))))
+    else:
+        if mail: contact_bits.append('<span class="ic">✉</span> %s' % esc(mail))
+        if tels: contact_bits.append('<span class="ic">☎</span> %s' % esc(" · ".join(tels)))
+        if loc:  contact_bits.append('<span class="ic">⚲</span> %s' % esc(loc))
     contact = "<br>".join(contact_bits)
 
     return """<!DOCTYPE html>
@@ -83,8 +96,8 @@ def page(cv, data, name, loc, mail, tels, ver):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lettre — {objet} — {name}</title>
-<meta name="description" content="Lettre de {name} — {objet}">
+<title>Lettre — {objet} — {lh_name}</title>
+<meta name="description" content="{objet} — {lh_name}">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#15614c">
 <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
@@ -103,8 +116,8 @@ def page(cv, data, name, loc, mail, tels, ver):
   <section class="page page--lettre">
     <header class="lh">
       <div class="lh-id">
-        <div class="lh-name">{name}</div>
-        <div class="lh-role">{role}</div>
+        <div class="lh-name">{lh_name}</div>
+        <div class="lh-role">{lh_role}</div>
       </div>
       <div class="lh-contact">{contact}</div>
     </header>
@@ -120,7 +133,7 @@ def page(cv, data, name, loc, mail, tels, ver):
 <script src="../assets/js/download.js?v={ver}"></script>
 </body>
 </html>
-""".format(objet=esc(objet), name=esc(name), role=esc(ROLE), contact=contact,
+""".format(objet=esc(objet), lh_name=esc(lh_name), lh_role=esc(lh_role), contact=contact,
            place=esc(place_line), dest=dest, appel=esc(appel), corps=corps,
            politesse=esc(politesse), sig=esc(sig), sig_t=esc(sig_t), ver=ver)
 
