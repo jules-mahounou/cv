@@ -107,10 +107,25 @@ def build():
         flow.append(("title", title("Formations"), h_title()))
         flow += [("item", render_formation(f), h_formation(f)) for f in cv["formations"]]
 
+    # nombre de pages nécessaire (remplissage simple au budget)
+    def greedy_count(budget):
+        cnt, used = 1, 0
+        for i,(typ,_,h) in enumerate(flow):
+            extra = flow[i+1][2] if (typ=="title" and i+1<len(flow)) else 0
+            if used and used + h + extra > budget:
+                cnt += 1; used = 0
+            used += h
+        return cnt
+    total = sum(h for _,_,h in flow)
+    N = greedy_count(BUDGET_CONT) if flow else 1
+    target = total / N if N else total          # hauteur visée par page -> pages équilibrées
+
     pages, cur, used = [], [], 0
     for i,(typ,frag,h) in enumerate(flow):
         extra = flow[i+1][2] if (typ=="title" and i+1<len(flow)) else 0
-        if cur and used + h + extra > BUDGET_CONT:
+        over_budget = used + h + extra > BUDGET_CONT
+        reached_target = used >= target and len(pages) < N - 1
+        if cur and (over_budget or reached_target):
             pages.append(cur); cur, used = [], 0
         cur.append(frag); used += h
     if cur: pages.append(cur)
