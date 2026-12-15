@@ -1,0 +1,92 @@
+name: ✉️ Ajouter une lettre
+
+# Lance-le à la main : onglet « Actions » → « Ajouter une lettre » → « Run workflow ».
+# Choisis la branche AVANT de lancer :
+#   - branche "test"  => prévisualisation sur la page de test
+#   - branche "main"  => publication directe en prod (+ archivage PDF auto)
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Sens de la lettre"
+        required: true
+        default: "motivation"
+        type: choice
+        options: ["motivation", "recommandation"]
+      objet:
+        description: "Objet de la lettre (ex. Candidature au poste de …)"
+        required: true
+      corps:
+        description: "Corps : **gras**, __italique__, \\n = saut de ligne, \\n\\n = paragraphe, lignes « - » = puces"
+        required: true
+      destinataire:
+        description: "Destinataire : une ligne par élément, ou séparées par ;"
+        required: false
+      lieu:
+        description: "Lieu (ex. Cotonou). Vide = ton lieu du CV."
+        required: false
+      date:
+        description: "Date (vide = date du jour automatique)"
+        required: false
+      fichier:
+        description: "Nom de fichier (vide = dérivé de l'objet)"
+        required: false
+      ecraser:
+        description: "Écraser si le fichier existe déjà ?"
+        required: false
+        default: "non"
+        type: choice
+        options: ["non", "oui"]
+      expediteur:
+        description: "[Recommandation] En-tête : entreprise ou nom du référent (ex. DATA TECHNOLOGIES)"
+        required: false
+      expediteur_role:
+        description: "[Recommandation] Sous-titre de l'en-tête (ex. Développement logiciel & data — Cotonou)"
+        required: false
+      expediteur_contact:
+        description: "[Recommandation] Contact en-tête : entrées « icone|texte » séparées par ; (icones : web, mail, tel, lieu)"
+        required: false
+      signataire:
+        description: "[Recommandation] Nom du signataire (ex. [Nom du responsable])"
+        required: false
+      signataire_titre:
+        description: "[Recommandation] Fonction du signataire (ex. Directeur — DATA TECHNOLOGIES)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Créer la lettre et régénérer les pages
+        env:
+          INPUT_TYPE: ${{ inputs.type }}
+          INPUT_OBJET: ${{ inputs.objet }}
+          INPUT_CORPS: ${{ inputs.corps }}
+          INPUT_DESTINATAIRE: ${{ inputs.destinataire }}
+          INPUT_LIEU: ${{ inputs.lieu }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_FICHIER: ${{ inputs.fichier }}
+          INPUT_ECRASER: ${{ inputs.ecraser }}
+          INPUT_EXPEDITEUR: ${{ inputs.expediteur }}
+          INPUT_EXPEDITEUR_ROLE: ${{ inputs.expediteur_role }}
+          INPUT_EXPEDITEUR_CONTACT: ${{ inputs.expediteur_contact }}
+          INPUT_SIGNATAIRE: ${{ inputs.signataire }}
+          INPUT_SIGNATAIRE_TITRE: ${{ inputs.signataire_titre }}
+        run: python scripts/add_lettre.py
+
+      - name: Commit & push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add lettres
+          git commit -m "Ajout lettre : ${{ inputs.objet }}" || { echo "Rien à committer"; exit 0; }
+          git push
