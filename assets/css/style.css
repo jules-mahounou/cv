@@ -1,20 +1,22 @@
 /* =========================================================
    CV — TODJINOU Mahounou Jules
-   Design repris du PSD original (vert sapin + motif adinkra)
+   Reproduction fidèle du PSD : bande verte 25 %, bandeau
+   avatar + nom répété et aligné sur chaque page.
    ========================================================= */
 
 :root{
-  --green:        #15563c;   /* vert principal (titres, nom) */
-  --green-soft:   #1d6b49;   /* vert un peu plus clair */
-  --green-dark:   #0f3d2b;   /* bande latérale pages 2+ */
-  --cream:        #eef3ec;   /* fond de page */
-  --card:         #ffffff;   /* fond des cartes */
-  --ink:          #2c2c2c;   /* texte courant */
-  --muted:        #5d6b61;   /* méta (entreprise, dates) */
-  --line:         rgba(21,86,60,.18);
-  --page-w: 794px;           /* A4 @96dpi */
+  --green:        #15614c;   /* vert exact du modèle (bande + nom + titres) */
+  --green-soft:   #1d7a5e;
+  --cream:        #eef3ec;
+  --card:         #ffffff;
+  --pill-gray:    #d0dfdb;    /* pastille grise derrière l'avatar */
+  --ink:          #2c2c2c;
+  --muted:        #5d6b61;
+  --line:         rgba(21,97,76,.18);
+  --page-w: 794px;
   --page-h: 1123px;
-  --pad: 54px;
+  --band: 25%;               /* largeur bande verte / colonne gauche */
+  --pad: 48px;
 }
 
 *{ box-sizing:border-box; margin:0; padding:0; }
@@ -28,185 +30,150 @@ html,body{
 }
 
 /* ---------- Barre d'outils (écran seulement) ---------- */
-.toolbar{
-  position:fixed; bottom:22px; right:22px; z-index:999;
-  display:flex; gap:10px;
-}
+.toolbar{ position:fixed; bottom:22px; right:22px; z-index:999; display:flex; gap:10px; }
 .toolbar .btn{
-  border:none; cursor:pointer;
-  background:var(--green); color:#fff;
-  font:600 14px/1 "Segoe UI",Arial,sans-serif;
-  padding:12px 18px; border-radius:40px;
-  box-shadow:0 6px 18px rgba(15,61,43,.35);
-  display:inline-flex; align-items:center; gap:8px;
+  border:none; cursor:pointer; background:var(--green); color:#fff;
+  font:600 14px/1 "Segoe UI",Arial,sans-serif; padding:12px 18px; border-radius:40px;
+  box-shadow:0 6px 18px rgba(15,61,43,.35); display:inline-flex; align-items:center; gap:8px;
   transition:transform .12s ease, background .12s ease;
 }
 .toolbar .btn:hover{ background:var(--green-soft); transform:translateY(-1px); }
 .toolbar .btn svg{ width:16px; height:16px; }
 
 /* ---------- Pile de pages ---------- */
-.doc{
-  display:flex; flex-direction:column; align-items:center;
-  gap:28px; padding:34px 14px 60px;
-}
-
+.doc{ display:flex; flex-direction:column; align-items:center; gap:28px; padding:34px 14px 60px; }
 .page{
   position:relative; overflow:hidden;
   width:var(--page-w); min-height:var(--page-h);
   background-color:var(--cream);
   box-shadow:0 10px 40px rgba(0,0,0,.18);
 }
-/* motif adinkra en filigrane */
-.page::before{
+.page::before{   /* motif adinkra en filigrane */
   content:""; position:absolute; inset:0; z-index:0;
-  background:url("../img/pattern.jpg") center/cover;
-  opacity:.5;
+  background:url("../img/pattern.jpg") center/cover; opacity:.5;
 }
 .page > *{ position:relative; z-index:1; }
 
-/* ======================= PAGE 1 ======================= */
-
-.masthead{
-  display:flex; align-items:center; gap:22px;
-  padding:var(--pad) var(--pad) 10px;
-}
-.photo-wrap{ position:relative; flex:0 0 auto; }
+/* =======================================================
+   BANDEAU (avatar + pastille + nom) — commun à toutes les pages
+   L'avatar est centré sur la ligne de la bande (25 %) : il reste
+   aligné d'une page à l'autre.
+   ======================================================= */
+.head{ position:relative; }
 .photo-pill{
-  position:absolute; left:-26px; top:50%; transform:translateY(-50%);
-  width:150px; height:96px; border-radius:60px;
-  background:#d9e2d6;
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:var(--pill-gray); border-radius:60px; z-index:2;
 }
 .photo{
-  position:relative;
-  width:128px; height:128px; border-radius:50%;
-  object-fit:cover; object-position:center 22%;
-  border:3px solid #fff;
-  box-shadow:0 3px 10px rgba(0,0,0,.18);
+  position:absolute; top:50%; transform:translate(-50%,-50%);
+  left:var(--band);                 /* centre pile sur la limite de bande */
+  border-radius:50%; object-fit:cover; object-position:center 20%;
+  border:4px solid #fff; box-shadow:0 3px 10px rgba(0,0,0,.18); z-index:3;
 }
-.namebox .nom{
-  font-size:52px; font-weight:800; letter-spacing:1px;
-  color:var(--green); line-height:.95;
-}
-.namebox .prenoms{
-  font-size:30px; font-weight:700; letter-spacing:.5px;
-  color:var(--green); line-height:1.1; margin-top:2px;
-}
+.namebox{ position:absolute; top:50%; transform:translateY(-50%); z-index:2; }
+.namebox .nom{ color:var(--green); font-weight:800; letter-spacing:1px; line-height:.92; }
+.namebox .prenoms{ color:var(--green); font-weight:700; letter-spacing:.5px; line-height:1.05; }
 
-.accroche{
-  margin:14px var(--pad) 0;
-  font-size:13px; line-height:1.5; color:var(--ink);
-  border-left:3px solid var(--green); padding-left:12px;
-}
+/* -- bandeau COUVERTURE : nom géant -- */
+.head--cover{ height:210px; }
+.head--cover .photo-pill{ left:44px; width:190px; height:100px; }
+.head--cover .photo{ width:150px; height:150px; }
+.head--cover .namebox{ left:calc(var(--band) + 92px); right:44px; }
+.head--cover .nom{ font-size:72px; }
+.head--cover .prenoms{ font-size:40px; margin-top:2px; }
 
-.body-grid{
-  display:grid; grid-template-columns:272px 1fr;
-  gap:26px; padding:22px var(--pad) var(--pad);
-}
+/* -- bandeau PAGES SUIVANTES : nom moyen, aligné pareil -- */
+.head--mini{ height:168px; }
+.head--mini .photo-pill{ left:44px; width:168px; height:88px; }
+.head--mini .photo{ width:122px; height:122px; }
+.head--mini .namebox{ left:calc(var(--band) + 74px); }
+.head--mini .nom{ font-size:34px; }
+.head--mini .prenoms{ font-size:21px; margin-top:1px; }
 
-/* ---- barre latérale (page 1) ---- */
-.sidebar{ display:flex; flex-direction:column; gap:10px; }
+/* =======================================================
+   PAGE 1 — COUVERTURE
+   ======================================================= */
+.page--cover .cover-strip{   /* liseré vert à gauche */
+  position:absolute; left:0; top:0; bottom:0; width:16px; background:var(--green); z-index:2;
+}
+.body-grid{ display:grid; grid-template-columns:30% 1fr; gap:24px; padding:8px var(--pad) var(--pad) var(--pad); }
+
+/* colonne gauche (infos) */
+.sidebar{ display:flex; flex-direction:column; gap:10px; padding-left:8px;
+          border-right:2px solid var(--line); margin-right:4px; padding-right:18px; }
 .pill{
-  align-self:flex-start;
-  background:#fff; color:var(--green);
-  font-weight:700; font-size:15px; letter-spacing:.3px;
-  padding:9px 20px; border-radius:30px;
-  box-shadow:0 2px 8px rgba(15,61,43,.14);
-  margin-top:6px;
+  align-self:flex-start; background:#fff; color:var(--green);
+  font-weight:700; font-size:14px; letter-spacing:.3px;
+  padding:8px 18px; border-radius:30px; box-shadow:0 2px 8px rgba(15,97,76,.14); margin-top:6px;
 }
 .card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:14px 16px;
-  box-shadow:0 2px 10px rgba(15,61,43,.06);
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:13px 15px; box-shadow:0 2px 10px rgba(15,97,76,.06);
+  border-right:4px solid var(--green);
 }
-.contact-line{
-  display:flex; align-items:center; gap:10px;
-  font-size:13px; color:var(--ink);
-  padding:5px 0;
-}
-.contact-line svg{ width:15px; height:15px; flex:0 0 auto; color:var(--green); }
-.contact-line span{ word-break:break-word; }
-
+.contact-line{ display:flex; align-items:flex-start; gap:9px; font-size:12px; color:var(--ink); padding:5px 0; }
+.contact-line svg{ width:14px; height:14px; flex:0 0 auto; color:var(--green); margin-top:2px; }
+.contact-line span{ overflow-wrap:break-word; min-width:0; }
 .skills li, .langues li{ list-style:none; }
-.skills li{
-  font-size:13.5px; padding:5px 0 5px 16px; position:relative; color:var(--ink);
-}
-.skills li::before{
-  content:""; position:absolute; left:0; top:11px;
-  width:7px; height:7px; border-radius:50%; background:var(--green);
-}
-.langages{ columns:2; column-gap:14px; font-size:13.5px; }
-.langages li{ list-style:none; padding:4px 0; break-inside:avoid; }
-.langues li{ font-size:13px; padding:5px 0; }
+.skills li{ font-size:13px; padding:5px 0 5px 16px; position:relative; }
+.skills li::before{ content:""; position:absolute; left:0; top:10px; width:7px; height:7px; border-radius:50%; background:var(--green); }
+.langages{ display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:13px; }
+.langages li{ list-style:none; padding:3px 0; }
+.langues li{ font-size:12.5px; padding:5px 0; }
 .langues b{ color:var(--green); }
 
-/* ---- colonne principale ---- */
-.section-title{
-  color:var(--green); font-weight:800;
-  font-size:23px; letter-spacing:.4px; text-transform:uppercase;
-  margin:22px 0 15px;
-}
-.maincol > .section-title:first-child{ margin-top:4px; }
-.maincol.full > .section-title:first-child{ margin-top:6px; }
+/* colonne principale */
+.section-title{ color:var(--green); font-weight:800; font-size:22px; letter-spacing:.4px; text-transform:uppercase; margin:22px 0 14px; }
+.maincol > .section-title:first-child{ margin-top:2px; }
 
-.exp{ margin-bottom:17px; break-inside:avoid; }
-.exp-title{
-  color:var(--green); font-size:15.5px; font-weight:700; line-height:1.25;
-}
-.exp-meta{
-  font-style:italic; color:var(--muted); font-size:12.5px; margin:2px 0 6px;
-}
+.exp{ margin-bottom:16px; break-inside:avoid; }
+.exp-title{ color:var(--green); font-size:15px; font-weight:700; line-height:1.25; }
+.exp-meta{ font-style:italic; color:var(--muted); font-size:12.5px; margin:2px 0 6px; }
 .exp-meta .sep{ margin:0 5px; }
 .exp-points{ list-style:none; }
-.exp-points li{
-  position:relative; padding:2px 0 2px 16px;
-  font-size:13px; line-height:1.4; color:var(--ink);
-}
-.exp-points li::before{
-  content:""; position:absolute; left:0; top:9px;
-  width:6px; height:6px; border-radius:50%; background:var(--green-soft);
-}
+.exp-points li{ position:relative; padding:2px 0 2px 16px; font-size:12.5px; line-height:1.4; }
+.exp-points li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--green-soft); }
 
-/* ---- missions de conseil ---- */
-.mission{
-  display:flex; justify-content:space-between; align-items:baseline; gap:14px;
-  padding:7px 0; border-bottom:1px dashed var(--line);
-  break-inside:avoid;
-}
-.mission .m-role{ color:var(--green); font-weight:700; font-size:14px; }
-.mission .m-org{ color:var(--muted); font-style:italic; font-size:12.5px; white-space:nowrap; }
+/* missions de conseil */
+.mission{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line); break-inside:avoid; }
+.mission .m-role{ color:var(--green); font-weight:700; font-size:13.5px; }
+.mission .m-org{ color:var(--muted); font-style:italic; font-size:12px; white-space:nowrap; }
 
-/* ---- formations ---- */
+/* formations */
 .formation{ margin-bottom:12px; break-inside:avoid; }
-.f-title{ color:var(--green); font-weight:700; font-size:14.5px; }
-.f-meta{ color:var(--muted); font-style:italic; font-size:12.5px; margin-top:1px; }
+.f-title{ color:var(--green); font-weight:700; font-size:14px; }
+.f-meta{ color:var(--muted); font-style:italic; font-size:12px; margin-top:1px; }
 
-/* ---- références ---- */
-.refs-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+/* =======================================================
+   PAGES SUIVANTES — bande verte 25 % + contenu à droite
+   ======================================================= */
+.page--cont .band{
+  position:absolute; left:0; top:0; bottom:0; width:var(--band);
+  background:var(--green); z-index:1;
+}
+.page--cont .band-inner{ padding:168px 16px 30px; position:relative; z-index:2; }
+
+/* références posées SUR la bande verte */
+.refs-on-band .refs-title{
+  display:inline-block; background:#fff; color:var(--green); font-weight:800;
+  font-size:14px; letter-spacing:.4px; padding:8px 16px; border-radius:26px; margin-bottom:14px;
+}
 .ref-card{
-  background:var(--card); border:1px solid var(--line); border-radius:14px;
-  padding:12px 14px; box-shadow:0 2px 10px rgba(15,61,43,.06);
-  break-inside:avoid;
+  background:var(--card); border-radius:14px; padding:11px 13px; margin-bottom:12px;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
 }
-.ref-card h4{ color:var(--green); font-size:14px; }
-.ref-card .r-poste{ font-size:12px; color:var(--muted); font-style:italic; margin:1px 0 6px; border-bottom:1px solid var(--line); padding-bottom:5px;}
-.ref-card .r-contact{ font-size:12px; color:var(--ink); line-height:1.5; }
+.ref-card h4{ color:var(--green); font-size:13.5px; }
+.ref-card .r-poste{ font-size:11.5px; color:var(--muted); font-style:italic; margin:1px 0 6px; border-bottom:1px solid var(--line); padding-bottom:5px; }
+.ref-card .r-contact{ font-size:11px; color:var(--ink); line-height:1.5; overflow-wrap:break-word; }
 
-/* ======================= PAGES 2+ ======================= */
-.page--cont{ padding:var(--pad) var(--pad) var(--pad) 70px; }
-.page--cont::after{            /* bande verte latérale */
-  content:""; position:absolute; left:0; top:0; bottom:0; width:26px;
-  background:var(--green-dark); z-index:2;
+/* contenu principal à droite de la bande */
+.page--cont .maincol{
+  margin-left:var(--band); padding:0 var(--pad) var(--pad) 30px; position:relative; z-index:2;
 }
-.mini-head{
-  display:flex; align-items:baseline; justify-content:flex-end; gap:8px;
-  border-bottom:2px solid var(--green); padding-bottom:8px; margin-bottom:20px;
-}
-.mini-head .mini-name{ color:var(--green); font-weight:800; font-size:17px; letter-spacing:.5px; }
-.mini-head .mini-tag{ color:var(--muted); font-size:12px; font-style:italic; }
 
-/* ======================= IMPRESSION / PDF ======================= */
+/* =======================================================
+   IMPRESSION / PDF
+   ======================================================= */
 @page{ size:A4; margin:0; }
 @media print{
   html,body{ background:#fff; }

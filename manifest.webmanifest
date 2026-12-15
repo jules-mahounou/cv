@@ -1,0 +1,18 @@
+{
+  "name": "CV — TODJINOU Mahounou Jules",
+  "short_name": "CV Jules T.",
+  "description": "Curriculum Vitæ de TODJINOU Mahounou Jules — Développeur logiciel, web & mobile, designer.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3ec",
+  "theme_color": "#15614c",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
