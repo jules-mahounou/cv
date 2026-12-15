@@ -92,34 +92,28 @@ html,body{
 
 /* =======================================================
    PAGE 1 — COUVERTURE
+   La colonne de gauche est posée SUR la bande verte 25 %,
+   exactement comme les références des pages suivantes.
    ======================================================= */
-.page--cover .cover-strip{   /* liseré vert à gauche */
-  position:absolute; left:0; top:0; bottom:0; width:16px; background:var(--green); z-index:2;
-}
-.body-grid{ display:grid; grid-template-columns:30% 1fr; gap:24px; padding:8px var(--pad) var(--pad) var(--pad); }
-
-/* colonne gauche (infos) */
-.sidebar{ display:flex; flex-direction:column; gap:10px; padding-left:8px;
-          border-right:2px solid var(--line); margin-right:4px; padding-right:18px; }
+.sidebar{ display:flex; flex-direction:column; gap:9px; }
 .pill{
   align-self:flex-start; background:#fff; color:var(--green);
-  font-weight:700; font-size:14px; letter-spacing:.3px;
-  padding:8px 18px; border-radius:30px; box-shadow:0 2px 8px rgba(15,97,76,.14); margin-top:6px;
+  font-weight:700; font-size:13px; letter-spacing:.3px;
+  padding:7px 15px; border-radius:26px; box-shadow:0 2px 8px rgba(0,0,0,.18); margin-top:6px;
 }
 .card{
-  background:var(--card); border:1px solid var(--line); border-radius:14px;
-  padding:13px 15px; box-shadow:0 2px 10px rgba(15,97,76,.06);
-  border-right:4px solid var(--green);
+  background:var(--card); border-radius:13px; padding:12px 14px;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
 }
-.contact-line{ display:flex; align-items:flex-start; gap:9px; font-size:12px; color:var(--ink); padding:5px 0; }
+.contact-line{ display:flex; align-items:flex-start; gap:8px; font-size:12px; color:var(--ink); padding:4px 0; }
 .contact-line svg{ width:14px; height:14px; flex:0 0 auto; color:var(--green); margin-top:2px; }
 .contact-line span{ overflow-wrap:break-word; min-width:0; }
 .skills li, .langues li{ list-style:none; }
-.skills li{ font-size:13px; padding:5px 0 5px 16px; position:relative; }
-.skills li::before{ content:""; position:absolute; left:0; top:10px; width:7px; height:7px; border-radius:50%; background:var(--green); }
-.langages{ display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:13px; }
+.skills li{ font-size:12.5px; padding:4px 0 4px 15px; position:relative; }
+.skills li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--green); }
+.langages{ display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; font-size:12px; }
 .langages li{ list-style:none; padding:3px 0; }
-.langues li{ font-size:12.5px; padding:5px 0; }
+.langues li{ font-size:12px; padding:4px 0; }
 .langues b{ color:var(--green); }
 
 /* colonne principale */
@@ -145,13 +139,14 @@ html,body{
 .f-meta{ color:var(--muted); font-style:italic; font-size:12px; margin-top:1px; }
 
 /* =======================================================
-   PAGES SUIVANTES — bande verte 25 % + contenu à droite
+   BANDE VERTE 25 % — commune à toutes les pages
    ======================================================= */
-.page--cont .band{
+.band{
   position:absolute; left:0; top:0; bottom:0; width:var(--band);
   background:var(--green); z-index:1;
 }
-.page--cont .band-inner{ padding:168px 16px 30px; position:relative; z-index:2; }
+.band-inner{ padding:168px 15px 30px; position:relative; z-index:2; }
+.band-inner--cover{ padding-top:214px; }   /* laisse la place au grand bandeau */
 
 /* références posées SUR la bande verte */
 .refs-on-band .refs-title{
@@ -166,8 +161,8 @@ html,body{
 .ref-card .r-poste{ font-size:11.5px; color:var(--muted); font-style:italic; margin:1px 0 6px; border-bottom:1px solid var(--line); padding-bottom:5px; }
 .ref-card .r-contact{ font-size:11px; color:var(--ink); line-height:1.5; overflow-wrap:break-word; }
 
-/* contenu principal à droite de la bande */
-.page--cont .maincol{
+/* contenu principal à droite de la bande (toutes les pages) */
+.maincol{
   margin-left:var(--band); padding:0 var(--pad) var(--pad) 30px; position:relative; z-index:2;
 }
 
