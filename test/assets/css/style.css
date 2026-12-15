@@ -116,9 +116,9 @@ html,body{
 .langues li{ font-size:12px; padding:4px 0; }
 .langues b{ color:var(--green); }
 
-/* colonne principale */
-.profil{ font-size:12.5px; line-height:1.5; color:var(--ink); margin:0 0 12px; padding-left:11px; border-left:3px solid var(--green); }
-.section-title{ color:var(--green); font-weight:800; font-size:21px; letter-spacing:.4px; text-transform:uppercase; margin:16px 0 10px; }
+/* colonne principale (texte un peu plus grand que la colonne de gauche) */
+.profil{ font-size:13.5px; line-height:1.55; color:var(--ink); margin:0 0 12px; padding-left:12px; border-left:3px solid var(--green); }
+.section-title{ color:var(--green); font-weight:800; font-size:22px; letter-spacing:.4px; text-transform:uppercase; margin:16px 0 10px; }
 .maincol > .section-title:first-child, .profil + .section-title{ margin-top:0; }
 
 /* --- groupe société (regroupement par employeur) --- */
@@ -126,23 +126,30 @@ html,body{
   margin:15px 0 9px; padding-bottom:5px; border-bottom:2px solid var(--line); break-inside:avoid; }
 .maincol > .emp-head:first-child{ margin-top:0; }
 .emp-id{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; min-width:0; }
-.emp-name{ color:var(--green); font-size:16.5px; font-weight:800; letter-spacing:.2px; }
-.emp-loc{ color:var(--muted); font-style:italic; font-size:12px; }
+.emp-name{ color:var(--green); font-size:18px; font-weight:800; letter-spacing:.2px; }
+.emp-loc{ color:var(--muted); font-style:italic; font-size:12.5px; }
 .emp-logo{ height:30px; width:auto; max-width:130px; object-fit:contain; flex:0 0 auto; }
 
 .poste{ margin-bottom:9px; break-inside:avoid; }
-.poste-title{ display:flex; justify-content:space-between; align-items:baseline; gap:10px;
-  color:var(--green); font-size:13.5px; font-weight:700; line-height:1.25; }
-.poste-title > span{ flex:1 1 auto; }
-.poste-date{ color:var(--muted); font-style:italic; font-weight:400; font-size:11.5px; white-space:nowrap; flex:0 0 auto; }
+.poste-title{ display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  color:var(--green); font-size:14.5px; font-weight:700; line-height:1.25; }
+.poste-title > span{ flex:1 1 auto; min-width:0; }
+.poste-date{ color:var(--muted); font-style:italic; font-weight:400; font-size:12.5px; white-space:nowrap; flex:0 0 auto; text-align:right; }
 .poste-points{ list-style:none; margin-top:2px; }
-.poste-points li{ position:relative; padding:1px 0 1px 15px; font-size:12px; line-height:1.35; }
-.poste-points li::before{ content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--green-soft); }
+.poste-points li{ position:relative; padding:1px 0 1px 15px; font-size:13px; line-height:1.4; }
+.poste-points li::before{ content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--green-soft); }
+
+/* --- plateformes/sites en grille, avec liens cliquables --- */
+.sites-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:7px 16px; margin:6px 0 2px; }
+.site{ display:flex; flex-direction:column; line-height:1.25; min-width:0; }
+.site-abbr{ color:var(--ink); font-weight:700; font-size:12.5px; }
+.site-link{ color:var(--green); font-size:12px; text-decoration:none; overflow-wrap:break-word; }
+.site-link:hover{ text-decoration:underline; }
 
 /* formations */
 .formation{ margin-bottom:9px; break-inside:avoid; }
-.f-title{ color:var(--green); font-weight:700; font-size:13.5px; line-height:1.2; }
-.f-meta{ color:var(--muted); font-style:italic; font-size:12px; margin-top:1px; }
+.f-title{ color:var(--green); font-weight:700; font-size:14.5px; line-height:1.2; }
+.f-meta{ color:var(--muted); font-style:italic; font-size:12.5px; margin-top:1px; }
 
 /* =======================================================
    BANDE VERTE 25 % — commune à toutes les pages
