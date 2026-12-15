@@ -1,6 +1,8 @@
 # Artéfacts locaux
 public/
 *.pdf
+# ...sauf les PDF archivés automatiquement dans le dépôt
+!archives/**/*.pdf
 .DS_Store
 __pycache__/
 *.pyc
