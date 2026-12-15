@@ -40,6 +40,17 @@
           ]
         },
         {
+          "titre": "Refonte d'iMSCP en plateforme d'hébergement complète — Arobase360",
+          "date": "2026 – aujourd'hui",
+          "points": [
+            "Redesign complet (UI/UX) et extension des fonctionnalités d'iMSCP pour Arobase360, filiale de DATA Technologies.",
+            "Transformation en système d'hébergement de bout en bout : de l'achat du service à la gestion des VPS, du DNS et de l'infrastructure."
+          ],
+          "sites": [
+            { "abbr": "Arobase360", "url": "arobase360.com" }
+          ]
+        },
+        {
           "titre": "Création complète & maintenance de 6 plateformes internationales",
           "date": "depuis 3 mois",
           "points": [
@@ -53,17 +64,6 @@
             { "abbr": "AIGDD", "url": "iamdd-international.org" },
             { "abbr": "WLC", "url": "worldleaderscollege.org" },
             { "abbr": "BIID", "url": "ioid-international.org" }
-          ]
-        },
-        {
-          "titre": "Refonte d'iMSCP en plateforme d'hébergement complète — Arobase360",
-          "date": "en cours",
-          "points": [
-            "Redesign complet (UI/UX) et extension des fonctionnalités d'iMSCP pour Arobase360, filiale de DATA Technologies.",
-            "Transformation en système d'hébergement de bout en bout : de l'achat du service à la gestion des VPS, du DNS et de l'infrastructure."
-          ],
-          "sites": [
-            { "abbr": "Arobase360", "url": "arobase360.com" }
           ]
         },
         {
@@ -125,12 +125,12 @@
         },
         {
           "titre": "Consultant & testeur — plateforme de la CAN 2026 (Maroc)",
-          "date": "2026",
+          "date": "2025",
           "points": []
         },
         {
           "titre": "Consultant — billetterie de l'Africa Rise Summit 2026 (France)",
-          "date": "2026",
+          "date": "2025",
           "points": []
         }
       ]
