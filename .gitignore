@@ -1,0 +1,6 @@
+# Artéfacts locaux
+public/
+*.pdf
+.DS_Store
+__pycache__/
+*.pyc

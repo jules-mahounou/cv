@@ -1,0 +1,42 @@
+name: 🚀 Déploiement PROD
+
+# Publie la version de la branche main à la racine du site :
+#   https://jules-mahounou.github.io/cv/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-prod
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Régénérer index.html
+        run: python build.py
+
+      - name: Préparer le dossier à publier
+        run: |
+          mkdir -p public
+          cp index.html public/
+          cp -r assets public/
+
+      - name: Publier sur la branche gh-pages (racine)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          destination_dir: .
+          keep_files: true          # ne supprime pas le sous-dossier /test

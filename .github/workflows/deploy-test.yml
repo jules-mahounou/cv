@@ -1,0 +1,42 @@
+name: 🧪 Déploiement TEST
+
+# Publie la version de la branche test dans le sous-dossier /test du site :
+#   https://jules-mahounou.github.io/cv/test/
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-test
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Régénérer index.html
+        run: python build.py
+
+      - name: Préparer le dossier à publier
+        run: |
+          mkdir -p public
+          cp index.html public/
+          cp -r assets public/
+
+      - name: Publier sur la branche gh-pages (sous-dossier /test)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          destination_dir: test
+          keep_files: true          # ne supprime pas la racine (prod)

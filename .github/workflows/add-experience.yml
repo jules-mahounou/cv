@@ -1,0 +1,61 @@
+name: ➕ Ajouter une expérience
+
+# Lance-le à la main : onglet « Actions » → « Ajouter une expérience » → « Run workflow ».
+# Choisis la branche AVANT de lancer :
+#   - branche "test"  => prévisualisation sur la page de test
+#   - branche "main"  => publication directe en prod
+on:
+  workflow_dispatch:
+    inputs:
+      titre:
+        description: "Titre du poste / de la mission"
+        required: true
+      entreprise:
+        description: "Entreprise / organisation"
+        required: false
+      lieu:
+        description: "Lieu (ex. Cotonou)"
+        required: false
+      date:
+        description: "Date (ex. janv. 2026, ou 2024 – aujourd'hui)"
+        required: false
+      points:
+        description: "Puces : une par ligne"
+        required: false
+      position:
+        description: "Où l'insérer dans la liste ?"
+        required: true
+        default: "haut"
+        type: choice
+        options: ["haut", "bas"]
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ajouter l'expérience et régénérer index.html
+        env:
+          INPUT_TITRE: ${{ inputs.titre }}
+          INPUT_ENTREPRISE: ${{ inputs.entreprise }}
+          INPUT_LIEU: ${{ inputs.lieu }}
+          INPUT_DATE: ${{ inputs.date }}
+          INPUT_POINTS: ${{ inputs.points }}
+          INPUT_POSITION: ${{ inputs.position }}
+        run: python scripts/add_experience.py
+
+      - name: Commit & push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/cv.json index.html
+          git commit -m "Ajout expérience : ${{ inputs.titre }}" || { echo "Rien à committer"; exit 0; }
+          git push
