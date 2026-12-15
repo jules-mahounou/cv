@@ -11,8 +11,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: pages-prod
-  cancel-in-progress: true
+  group: deploy-gh-pages      # partagé avec le déploiement test -> pas de collision sur gh-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
