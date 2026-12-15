@@ -192,3 +192,44 @@ html,body{
   .page{ box-shadow:none; margin:0; width:100%; min-height:100vh; break-after:page; }
   .page:last-child{ break-after:auto; }
 }
+
+/* =======================================================
+   LETTRE (motivation / recommandation) — même charte
+   ======================================================= */
+.page--lettre{ padding:56px 62px; font-size:14px; color:var(--ink); line-height:1.6; }
+.lh{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px;
+  border-bottom:3px solid var(--green); padding-bottom:14px; margin-bottom:30px; }
+.lh-name{ color:var(--green); font-size:30px; font-weight:800; letter-spacing:.5px; line-height:1; }
+.lh-role{ color:var(--muted); font-size:13px; font-style:italic; margin-top:5px; }
+.lh-contact{ text-align:right; font-size:12px; color:var(--ink); line-height:1.75; white-space:nowrap; }
+.lh-contact a{ color:var(--ink); text-decoration:none; }
+.lh-contact .ic{ color:var(--green); }
+
+.l-place{ display:block; text-align:right; font-size:13px; color:var(--muted); margin-bottom:26px; }
+.l-dest{ font-size:13.5px; line-height:1.55; margin-bottom:24px; }
+.l-dest span{ display:block; }
+.l-dest span:first-child{ font-weight:700; color:var(--ink); }
+.l-objet{ font-size:14px; margin-bottom:22px; }
+.l-objet b{ color:var(--green); }
+.l-appel{ margin-bottom:14px; }
+.l-body{ text-align:justify; }
+.l-body p{ margin:0 0 12px; }
+.l-body ul{ margin:4px 0 12px 20px; }
+.l-body li{ margin-bottom:4px; }
+.l-body strong{ font-weight:700; color:var(--green); }
+.l-body em{ font-style:italic; }
+.l-politesse{ margin:18px 0 40px; text-align:justify; }
+.l-sign{ text-align:right; }
+.l-sign .l-sign-name{ display:block; color:var(--green); font-weight:700; font-size:15px; }
+.l-sign .l-sign-title{ display:block; color:var(--muted); font-size:12.5px; font-style:italic; }
+
+/* index des lettres */
+.lx{ max-width:760px; margin:0 auto; padding:54px 40px; }
+.lx h1{ color:var(--green); font-size:28px; font-weight:800; margin-bottom:4px; }
+.lx p.sub{ color:var(--muted); font-size:14px; margin-bottom:26px; }
+.lx a.card{ display:block; text-decoration:none; background:var(--card); border:1px solid var(--line);
+  border-left:4px solid var(--green); border-radius:12px; padding:14px 18px; margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(15,97,76,.06); transition:transform .1s ease; }
+.lx a.card:hover{ transform:translateY(-1px); }
+.lx a.card .t{ display:block; color:var(--green); font-weight:700; font-size:15px; }
+.lx a.card .d{ display:block; color:var(--muted); font-size:12.5px; margin-top:2px; }
