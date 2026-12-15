@@ -1,0 +1,15 @@
+{
+  "objet": "Candidature au poste de Développeur Full-Stack",
+  "lieu": "Cotonou",
+  "date": "",
+  "destinataire": [
+    "Service des Ressources Humaines",
+    "Nom de l'entreprise",
+    "Cotonou, Bénin"
+  ],
+  "appel": "Madame, Monsieur,",
+  "corps": "Actuellement **Lead Dev chez DATA Technologies**, je me permets de vous adresser ma candidature au poste de __Développeur Full-Stack__ au sein de votre structure.\n\nAu fil de mes missions, j'ai conçu et développé des produits numériques de bout en bout — de l'identité visuelle et l'UI/UX jusqu'au code, au déploiement et à la maintenance. J'ai notamment :\n\n- piloté la création et la maintenance de **6 plateformes internationales** ;\n- refondu iMSCP en un système d'hébergement complet pour Arobase360 ;\n- conçu et développé l'intégralité de la plateforme du FGA Bénin.\n\nRigoureux, curieux et autonome, avec un intérêt marqué pour la **cybersécurité** et la **donnée**, je serais ravi de mettre ces compétences au service de vos projets.\n\nJe reste à votre disposition pour un entretien et vous remercie de l'attention portée à ma candidature.",
+  "politesse": "Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+  "signataire": "TODJINOU Mahounou Jules",
+  "signataire_titre": "Développeur logiciel & designer"
+}

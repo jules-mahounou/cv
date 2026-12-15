@@ -5,6 +5,8 @@ name: 🧪 Déploiement TEST
 on:
   push:
     branches: [test]
+    paths-ignore:
+      - 'archives/**'
   workflow_dispatch:
 
 permissions:
@@ -24,14 +26,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Régénérer index.html
-        run: python build.py
+      - name: Régénérer les pages (CV + lettres)
+        run: |
+          python build.py
+          python build_lettre.py
 
       - name: Préparer le dossier à publier
         run: |
-          mkdir -p public
+          mkdir -p public/lettres
           cp index.html public/
+          cp manifest.webmanifest public/ 2>/dev/null || true
           cp -r assets public/
+          cp lettres/*.html public/lettres/ 2>/dev/null || true
 
       - name: Publier sur la branche gh-pages (sous-dossier /test)
         uses: peaceiris/actions-gh-pages@v4

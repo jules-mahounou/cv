@@ -74,3 +74,30 @@ la page de test. Flux conseillé : on teste sur `test`, puis on fusionne
 - Corriger une info : édite `data/cv.json`, `python build.py`, commit.
 - Changer la photo : remplace `assets/img/photo.jpg` (même nom).
 - Changer les couleurs : variables en haut de `assets/css/style.css`.
+
+## Lettres (motivation / recommandation)
+
+Bibliothèque de lettres à la charte du CV, dans `lettres/`.
+
+1. Crée un fichier `lettres/ma-lettre.json` (copie `exemple-motivation.json`).
+   Champs : `objet`, `lieu`, `date` (vide = date du jour), `destinataire` (liste),
+   `appel`, `corps`, `politesse`, `signataire`, `signataire_titre`.
+2. Dans le `corps`, formatage simple : `**gras**`, `__italique__`, ligne vide =
+   nouveau paragraphe, lignes `- …` = liste à puces.
+3. `python build_lettre.py` → une page par lettre + `lettres/index.html`.
+
+En ligne : `https://jules-mahounou.github.io/cv/lettres/` (index) et
+`…/cv/lettres/ma-lettre.html` (chaque lettre, avec bouton PDF).
+
+## Archives PDF
+
+À chaque changement de contenu, le workflow **« Archiver les PDF »** régénère les
+PDF (CV + chaque lettre) avec les logos chargés et les range dans `archives/` :
+
+```
+archives/cv/CV_TODJINOU_Mahounou_Jules.pdf
+archives/lettres/Lettre_<nom>.pdf
+```
+
+Seule la dernière version de chaque PDF est conservée (dossier propre, toujours à
+jour). Pour un historique daté, modifier le nom de sortie dans `scripts/archive.py`.
