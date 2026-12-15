@@ -122,11 +122,13 @@ def build():
         refs_html = ('<div class="refs-on-band"><div class="refs-title">RÉFÉRENCES</div>%s</div>'
                      % "".join(render_ref(r) for r in cv["references"]))
 
-    # --- HTML couverture ---
-    page_cover = ('<section class="page page--cover"><div class="cover-strip"></div>%s'
-                  '<div class="body-grid">%s<main class="maincol">'
-                  '<h3 class="section-title">Expériences professionnelles</h3>%s</main></div></section>'
-                  % (header(cv, cover=True), sidebar, "\n".join(cover_exps)))
+    # --- HTML couverture : colonne gauche posée SUR la bande verte 25 % ---
+    page_cover = ('<section class="page page--cover">'
+                  '<div class="band"><div class="band-inner band-inner--cover">%s</div></div>'
+                  '%s'
+                  '<main class="maincol"><h3 class="section-title">Expériences professionnelles</h3>%s</main>'
+                  '</section>'
+                  % (sidebar, header(cv, cover=True), "\n".join(cover_exps)))
 
     # --- pages de suite ---
     cont = ""
