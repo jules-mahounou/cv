@@ -117,25 +117,31 @@ html,body{
 .langues b{ color:var(--green); }
 
 /* colonne principale */
-.section-title{ color:var(--green); font-weight:800; font-size:22px; letter-spacing:.4px; text-transform:uppercase; margin:22px 0 14px; }
-.maincol > .section-title:first-child{ margin-top:2px; }
+.profil{ font-size:12.5px; line-height:1.5; color:var(--ink); margin:0 0 12px; padding-left:11px; border-left:3px solid var(--green); }
+.section-title{ color:var(--green); font-weight:800; font-size:21px; letter-spacing:.4px; text-transform:uppercase; margin:16px 0 10px; }
+.maincol > .section-title:first-child, .profil + .section-title{ margin-top:0; }
 
-.exp{ margin-bottom:16px; break-inside:avoid; }
-.exp-title{ color:var(--green); font-size:15px; font-weight:700; line-height:1.25; }
-.exp-meta{ font-style:italic; color:var(--muted); font-size:12.5px; margin:2px 0 6px; }
-.exp-meta .sep{ margin:0 5px; }
-.exp-points{ list-style:none; }
-.exp-points li{ position:relative; padding:2px 0 2px 16px; font-size:12.5px; line-height:1.4; }
-.exp-points li::before{ content:""; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--green-soft); }
+/* --- groupe société (regroupement par employeur) --- */
+.emp-head{ display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin:15px 0 9px; padding-bottom:5px; border-bottom:2px solid var(--line); break-inside:avoid; }
+.maincol > .emp-head:first-child{ margin-top:0; }
+.emp-id{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; min-width:0; }
+.emp-name{ color:var(--green); font-size:16.5px; font-weight:800; letter-spacing:.2px; }
+.emp-loc{ color:var(--muted); font-style:italic; font-size:12px; }
+.emp-logo{ height:30px; width:auto; max-width:130px; object-fit:contain; flex:0 0 auto; }
 
-/* missions de conseil */
-.mission{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:7px 0; border-bottom:1px dashed var(--line); break-inside:avoid; }
-.mission .m-role{ color:var(--green); font-weight:700; font-size:13.5px; }
-.mission .m-org{ color:var(--muted); font-style:italic; font-size:12px; white-space:nowrap; }
+.poste{ margin-bottom:9px; break-inside:avoid; }
+.poste-title{ display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  color:var(--green); font-size:13.5px; font-weight:700; line-height:1.25; }
+.poste-title > span{ flex:1 1 auto; }
+.poste-date{ color:var(--muted); font-style:italic; font-weight:400; font-size:11.5px; white-space:nowrap; flex:0 0 auto; }
+.poste-points{ list-style:none; margin-top:2px; }
+.poste-points li{ position:relative; padding:1px 0 1px 15px; font-size:12px; line-height:1.35; }
+.poste-points li::before{ content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--green-soft); }
 
 /* formations */
-.formation{ margin-bottom:12px; break-inside:avoid; }
-.f-title{ color:var(--green); font-weight:700; font-size:14px; }
+.formation{ margin-bottom:9px; break-inside:avoid; }
+.f-title{ color:var(--green); font-weight:700; font-size:13.5px; line-height:1.2; }
 .f-meta{ color:var(--muted); font-style:italic; font-size:12px; margin-top:1px; }
 
 /* =======================================================

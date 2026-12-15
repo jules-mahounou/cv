@@ -7,14 +7,14 @@ name: ➕ Ajouter une expérience
 on:
   workflow_dispatch:
     inputs:
+      entreprise:
+        description: "Société (groupe) — ex. DATA TECHNOLOGIES, Xoboevent, CNIB. Nouvelle = nouveau groupe créé."
+        required: true
       titre:
         description: "Titre du poste / de la mission"
         required: true
-      entreprise:
-        description: "Entreprise / organisation"
-        required: false
       lieu:
-        description: "Lieu (ex. Cotonou)"
+        description: "Lieu (utilisé seulement si la société est nouvelle, ex. Cotonou)"
         required: false
       date:
         description: "Date (ex. janv. 2026, ou 2024 – aujourd'hui)"

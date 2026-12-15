@@ -1,7 +1,7 @@
 {
   "nom": "TODJINOU",
   "prenoms": "MAHOUNOU JULES",
-  "profil": "",
+  "profil": "Développeur logiciel & designer, actuellement Lead Dev chez DATA Technologies. Je conçois et développe des produits numériques de bout en bout — de l'identité visuelle et l'UI/UX jusqu'au code, au déploiement et à la maintenance — avec un intérêt marqué pour la cybersécurité et la donnée.",
   "coordonnees": [
     { "icone": "lieu", "texte": "Kpota, Abomey-Calavi" },
     { "icone": "mail", "texte": "julesmahounou1@gmail.com" },
@@ -18,151 +18,166 @@
     "HTML/CSS", "PHP",
     "ReactJS", "Python",
     "C#", "NodeJS",
-    "C++", "NestJS"
+    "C++", "NestJS",
+    "Kotlin"
   ],
   "langues": [
     { "langue": "Français", "niveau": "Lu, écrit et parlé" },
     { "langue": "Anglais", "niveau": "Lu, écrit et parlé (moyen)" },
     { "langue": "Fon", "niveau": "Couramment parlé" }
   ],
-  "experiences": [
+  "employeurs": [
     {
-      "titre": "Lead Dev",
       "entreprise": "DATA TECHNOLOGIES",
       "lieu": "Cotonou",
-      "date": "2026 – aujourd'hui",
-      "points": [
-        "Responsable direct entre la direction et l'équipe de développement.",
-        "Coordination, planification et gestion de l'équipe."
+      "logo": "https://datatechnologies.bj/assets/images/logo.png",
+      "postes": [
+        {
+          "titre": "Lead Dev",
+          "date": "2026 – aujourd'hui",
+          "points": [
+            "Responsable direct entre la direction et l'équipe de développement.",
+            "Coordination, planification et gestion de l'équipe."
+          ]
+        },
+        {
+          "titre": "Création complète & maintenance de 6 plateformes internationales",
+          "date": "depuis 3 mois",
+          "points": [
+            "De la maquette au développement, mise en production et interventions après mise en production.",
+            "AMD — world-association.org · IIRCF — iicbt-institute.org · Secours International — international-relief.org · AIGDD — iamdd-international.org · WLC — worldleaderscollege.org · BIID — ioid-international.org.",
+            "Prise en charge des enjeux techniques propres à des plateformes à portée internationale."
+          ]
+        },
+        {
+          "titre": "Identité visuelle & maquettes — Association Mondiale pour le Développement",
+          "date": "mai 2026",
+          "points": [
+            "Conception des assets, logos et illustrations, et proposition de deux maquettes au design sobre et épuré."
+          ]
+        },
+        {
+          "titre": "Développeur & designer — refonte d'iMSCP",
+          "date": "févr. 2026",
+          "points": [
+            "Conception et développement de la maquette UI/UX.",
+            "Coordination de l'intégration du nouveau design dans l'architecture modulaire d'iMSCP."
+          ]
+        },
+        {
+          "titre": "Refonte visuelle — plateforme du FGA Bénin",
+          "date": "janv. 2026",
+          "points": [
+            "Proposition d'une maquette au design plus moderne, mobile-first."
+          ]
+        },
+        {
+          "titre": "Plateforme de messagerie de l'AnATT",
+          "date": "janv. 2026",
+          "points": [
+            "Implémentation d'une messagerie institutionnelle au design fluide, UX-first.",
+            "Communication étroite avec les équipes AnATT, ANIP et MTN/MOOV pour une solution complète."
+          ]
+        }
       ]
     },
     {
-      "titre": "Conception de l'identité visuelle et des maquettes de l'Association Mondiale pour le Développement",
-      "entreprise": "DATA TECHNOLOGIES",
+      "entreprise": "Xoboevent",
       "lieu": "Cotonou",
-      "date": "mai 2026",
-      "points": [
-        "Conception des assets, logos et illustrations, et proposition de deux maquettes au design sobre et épuré."
+      "logo": "https://xoboevent.com/xobo_logo.jpg",
+      "postes": [
+        {
+          "titre": "Développeur Web & Designer Frontend",
+          "date": "oct. 2024 – oct. 2025",
+          "points": [
+            "Conception et développement de sites web, en mettant l'accent sur le design UI/UX.",
+            "Création de prototypes interactifs et intégration d'interfaces utilisateur réactives."
+          ]
+        },
+        {
+          "titre": "Technicien Événementiel — Weloveya, FluoParty",
+          "date": "nov. 2024 – déc. 2025",
+          "points": [
+            "Mise en place et maintenance technique des équipements numériques.",
+            "Assistance technique en temps réel pendant les événements."
+          ]
+        },
+        {
+          "titre": "Plan de campagne digitale sur XoboEvent",
+          "date": "mars 2025",
+          "points": [
+            "Proposition d'une interface « J'Y SERAI » sur la plateforme.",
+            "Exportation des données collectées aux autorités."
+          ]
+        },
+        {
+          "titre": "Paramétrage réseau des portiques / APIs — KALITAT",
+          "date": "2024",
+          "points": [
+            "Mise en place des endpoints CRUD de vérification et de validation des tickets, badges et cartes électroniques.",
+            "Déploiement des APIs sur les matériels tourniquets."
+          ]
+        },
+        {
+          "titre": "Collaboration Kkiapay — application mobile",
+          "date": "mars 2026",
+          "points": []
+        },
+        {
+          "titre": "Consultant — projet 100c CLOUD v10 (AILC, Ndjamena, Tchad)",
+          "date": "",
+          "points": [
+            "Mise en place et évaluation des offres financières pour l'ERP (Enterprise Resource Planning).",
+            "Étude et proposition de l'identité visuelle de la solution."
+          ]
+        },
+        {
+          "titre": "Consultant & testeur — plateforme de la CAN 2026 (Maroc)",
+          "date": "2026",
+          "points": []
+        },
+        {
+          "titre": "Consultant — billetterie de l'Africa Rise Summit 2026 (France)",
+          "date": "2026",
+          "points": []
+        }
       ]
     },
     {
-      "titre": "Collaboration avec Kkiapay pour la création de leur application mobile",
-      "entreprise": "KKIAPAY",
-      "lieu": "Cotonou",
-      "date": "mars 2026",
-      "points": []
-    },
-    {
-      "titre": "Développeur et designer sur la refonte d'iMSCP",
-      "entreprise": "DATA TECHNOLOGIES",
-      "lieu": "Cotonou",
-      "date": "févr. 2026",
-      "points": [
-        "Conception et développement de la maquette UI/UX.",
-        "Coordination de l'implémentation et de l'intégration du nouveau design dans l'architecture modulaire d'iMSCP."
-      ]
-    },
-    {
-      "titre": "Refonte visuelle de la plateforme du FGA Bénin",
-      "entreprise": "DATA TECHNOLOGIES",
-      "lieu": "Cotonou",
-      "date": "janv. 2026",
-      "points": [
-        "Proposition d'une maquette au design plus moderne, mobile-first."
-      ]
-    },
-    {
-      "titre": "Conception de la plateforme de messagerie de l'AnATT",
-      "entreprise": "DATA TECHNOLOGIES",
-      "lieu": "Cotonou",
-      "date": "janv. 2026",
-      "points": [
-        "Implémentation d'une plateforme de messagerie institutionnelle au design fluide, UX-first.",
-        "Communication étroite avec les équipes AnATT, ANIP et MTN/MOOV pour une solution logicielle complète."
-      ]
-    },
-    {
-      "titre": "Mise en place du plan de campagne digitale sur XoboEvent",
-      "entreprise": "Xobo Event",
-      "lieu": "Cotonou",
-      "date": "mars 2025",
-      "points": [
-        "Proposition d'une interface « J'Y SERAI » sur la plateforme.",
-        "Exportation des données collectées aux autorités."
-      ]
-    },
-    {
-      "titre": "Développeur Web et Designer Frontend",
-      "entreprise": "Xobo Event",
-      "lieu": "Cotonou",
-      "date": "oct. 2024 – oct. 2025",
-      "points": [
-        "Conception et développement de sites web, en mettant l'accent sur le design UI/UX.",
-        "Création de prototypes interactifs et intégration d'interfaces utilisateur réactives."
-      ]
-    },
-    {
-      "titre": "Technicien Événementiel",
-      "entreprise": "Xobo Event, Weloveya, FluoParty",
-      "lieu": "",
-      "date": "nov. 2024 – déc. 2025",
-      "points": [
-        "Mise en place et maintenance technique des équipements numériques.",
-        "Assistance technique en temps réel pendant les événements pour garantir leur bon déroulement."
-      ]
-    },
-    {
-      "titre": "Formateur en Design Graphique et IA",
       "entreprise": "CNIB",
       "lieu": "Calavi / Cotonou",
-      "date": "sept. 2024 – juin 2025",
-      "points": [
-        "Formation des apprenants aux outils de design graphique tels qu'Adobe Photoshop, Illustrator et autres logiciels similaires."
+      "logo": "https://centresnumeriques.org/icon.png",
+      "postes": [
+        {
+          "titre": "Formateur en Design Graphique & IA",
+          "date": "sept. 2024 – juin 2025",
+          "points": [
+            "Formation des apprenants aux outils de design graphique (Adobe Photoshop, Illustrator et autres logiciels similaires)."
+          ]
+        },
+        {
+          "titre": "Accompagnement de 20 étudiants — projets numériques",
+          "date": "sept. 2024 – juin 2025",
+          "points": [
+            "Mentorat sur les pratiques professionnelles de réalisation de projets numériques d'envergure."
+          ]
+        }
       ]
     },
     {
-      "titre": "Accompagnement de 20 étudiants sur leur projet numérique",
-      "entreprise": "CNIB",
-      "lieu": "Calavi / Cotonou",
-      "date": "sept. 2024 – juin 2025",
-      "points": [
-        "Mentorat des étudiants sur les pratiques professionnelles de réalisation de projets numériques d'envergure."
-      ]
-    },
-    {
-      "titre": "Technicien de paramétrage réseau des portiques / APIs",
-      "entreprise": "KALITAT Bénin",
-      "lieu": "Cotonou",
-      "date": "2024",
-      "points": [
-        "Mise en place des endpoints CRUD de vérification et de validation des tickets, badges et cartes électroniques.",
-        "Déploiement des APIs sur les matériels tourniquets."
-      ]
-    },
-    {
-      "titre": "Consultant sur le projet 100c CLOUD v10",
-      "entreprise": "AILC",
-      "lieu": "Ndjamena, Tchad",
-      "date": "",
-      "points": [
-        "Mise en place et évaluation des offres financières pour l'ERP (Enterprise Resource Planning).",
-        "Étude et proposition de l'identité visuelle de la solution."
-      ]
-    },
-    {
-      "titre": "Superviseur technique de la gestion des plaintes et réclamations",
       "entreprise": "MEDIA CONTACT",
       "lieu": "Cotonou",
-      "date": "",
-      "points": [
-        "Mise en place d'un système de soumission de plaintes spécifique pour les clients."
+      "logo": "https://groupmediacontact.com/wp-content/uploads/2020/12/cropped-Small-M-32x32.png",
+      "postes": [
+        {
+          "titre": "Superviseur technique — gestion des plaintes & réclamations",
+          "date": "",
+          "points": [
+            "Mise en place d'un système de soumission de plaintes spécifique pour les clients."
+          ]
+        }
       ]
     }
-  ],
-  "missions_conseil": [
-    { "role": "Consultant et testeur de la plateforme de la CAN 2026", "org": "Xoboevent, Maroc" },
-    { "role": "Consultant sur la billetterie de l'Africa Rise Summit 2026", "org": "Xoboevent, France" },
-    { "role": "Consultant pour l'équipe Kkiapay sur Weloveya", "org": "Kkiapay / Xoboevents" }
   ],
   "formations": [
     { "titre": "Licence – Système Informatique et Logiciel", "etab": "Les Cours SONOU, Abomey-Calavi", "annee": "2023" },
