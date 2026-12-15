@@ -162,15 +162,11 @@ html,body{
 .ref-card .r-contact{ font-size:11px; color:var(--ink); line-height:1.5; overflow-wrap:break-word; }
 
 /* contenu principal à droite de la bande (toutes les pages)
-   -> colonne flex étirée verticalement : le contenu remplit la page,
-      l'espace restant est réparti entre les blocs (pas de vide en bas). */
+   -> flux normal, espacement constant ; on remplit chaque page au maximum
+      (le contenu remonte sur la page du haut) sans étirer. */
 .maincol{
   margin-left:var(--band); padding:0 var(--pad) var(--pad) 30px; position:relative; z-index:2;
-  display:flex; flex-direction:column; justify-content:space-between;
 }
-.maincol > *:last-child{ margin-bottom:0; }
-.page--cont .maincol{ min-height:calc(var(--page-h) - 168px - var(--pad)); }
-.page--cover .maincol{ min-height:calc(var(--page-h) - 210px - var(--pad)); }
 
 /* =======================================================
    IMPRESSION / PDF

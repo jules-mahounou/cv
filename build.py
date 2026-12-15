@@ -16,9 +16,10 @@ OUT  = os.path.join(ROOT, "index.html")
 
 SITE_URL = "https://jules-mahounou.github.io/cv/"
 
-# Budgets de hauteur (px) de la zone de contenu
-BUDGET_COVER = 840    # colonne de droite de la couverture
-BUDGET_CONT  = 905    # pages suivantes (colonne de droite, bande à gauche)
+# Budgets de hauteur (px) de la zone de contenu — réglés au plus près du bas
+# de page pour remonter un maximum de contenu sur les pages du haut.
+BUDGET_COVER = 970    # colonne de droite de la couverture
+BUDGET_CONT  = 985    # pages suivantes (colonne de droite, bande à gauche)
 
 def esc(s): return html.escape(str(s or ""), quote=True)
 
@@ -107,25 +108,12 @@ def build():
         flow.append(("title", title("Formations"), h_title()))
         flow += [("item", render_formation(f), h_formation(f)) for f in cv["formations"]]
 
-    # nombre de pages nécessaire (remplissage simple au budget)
-    def greedy_count(budget):
-        cnt, used = 1, 0
-        for i,(typ,_,h) in enumerate(flow):
-            extra = flow[i+1][2] if (typ=="title" and i+1<len(flow)) else 0
-            if used and used + h + extra > budget:
-                cnt += 1; used = 0
-            used += h
-        return cnt
-    total = sum(h for _,_,h in flow)
-    N = greedy_count(BUDGET_CONT) if flow else 1
-    target = total / N if N else total          # hauteur visée par page -> pages équilibrées
-
+    # remplissage « au maximum vers le haut » : on empile jusqu'au bas de page,
+    # puis on passe à la suivante (espacement inchangé, pas d'étirement).
     pages, cur, used = [], [], 0
     for i,(typ,frag,h) in enumerate(flow):
         extra = flow[i+1][2] if (typ=="title" and i+1<len(flow)) else 0
-        over_budget = used + h + extra > BUDGET_CONT
-        reached_target = used >= target and len(pages) < N - 1
-        if cur and (over_budget or reached_target):
+        if cur and used + h + extra > BUDGET_CONT:
             pages.append(cur); cur, used = [], 0
         cur.append(frag); used += h
     if cur: pages.append(cur)
