@@ -14,7 +14,7 @@ formulaire en variables d'environnement INPUT_*), ou en local :
 Si la société existe déjà, le poste est ajouté dans son groupe ; sinon un
 nouveau groupe société est créé (avec le lieu).
 """
-import json, os, sys, subprocess
+import json, os, sys, re, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "cv.json")
@@ -29,7 +29,10 @@ def main():
         print("ERREUR : le titre (INPUT_TITRE) et la société (INPUT_ENTREPRISE) sont obligatoires.", file=sys.stderr)
         sys.exit(1)
 
-    points = [l.strip() for l in env("INPUT_POINTS").splitlines() if l.strip()]
+    # Les champs du formulaire GitHub sont sur une seule ligne : on sépare donc
+    # les puces par « ; » (ou par un vrai retour à la ligne, ou un \n tapé).
+    raw = env("INPUT_POINTS").replace("\\n", "\n")
+    points = [l.strip() for l in re.split(r"[\n;]+", raw) if l.strip()]
     poste = {"titre": titre, "date": env("INPUT_DATE"), "points": points}
 
     with open(DATA, encoding="utf-8") as f:

@@ -20,7 +20,7 @@ on:
         description: "Date (ex. janv. 2026, ou 2024 – aujourd'hui)"
         required: false
       points:
-        description: "Puces : une par ligne"
+        description: "Puces, séparées par ; (ex. Première puce; Deuxième puce; Troisième puce)"
         required: false
       position:
         description: "Où l'insérer dans la liste ?"

@@ -4,7 +4,7 @@
   "expediteur_contact": [
     { "icone": "web",  "texte": "datatechnologies.bj" },
     { "icone": "lieu", "texte": "Cotonou, Bénin" },
-    { "icone": "mail", "texte": "[adresse e-mail de l'entreprise]" }
+    { "icone": "mail", "texte": "contact@datatechnologies.bj" }
   ],
 
   "objet": "Lettre de recommandation — TODJINOU Mahounou Jules",
