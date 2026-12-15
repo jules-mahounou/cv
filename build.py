@@ -38,8 +38,15 @@ def render_poste(p):
     date = ('<span class="poste-date">%s</span>' % esc(p["date"])) if p.get("date") else ""
     pts = "".join("<li>%s</li>" % esc(x) for x in p.get("points", []))
     pts = ('<ul class="poste-points">%s</ul>' % pts) if pts else ""
-    return ('<article class="poste"><h4 class="poste-title"><span>%s</span>%s</h4>%s</article>'
-            % (esc(p["titre"]), date, pts))
+    sites = ""
+    if p.get("sites"):
+        cells = "".join(
+            ('<div class="site"><b class="site-abbr">%s</b>'
+             '<a class="site-link" href="https://%s" target="_blank" rel="noopener">%s</a></div>'
+             % (esc(s["abbr"]), esc(s["url"]), esc(s["url"]))) for s in p["sites"])
+        sites = '<div class="sites-grid">%s</div>' % cells
+    return ('<article class="poste"><h4 class="poste-title"><span>%s</span>%s</h4>%s%s</article>'
+            % (esc(p["titre"]), date, pts, sites))
 
 def render_formation(f):
     meta = esc(f.get("etab",""))

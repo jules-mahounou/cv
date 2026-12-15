@@ -15,11 +15,10 @@
     "Data Scientist"
   ],
   "langages": [
-    "HTML/CSS", "PHP",
-    "ReactJS", "Python",
-    "C#", "NodeJS",
-    "C++", "NestJS",
-    "Kotlin"
+    "PHP", "ReactJS",
+    "Python", "C#",
+    "NodeJS", "C++",
+    "NestJS", "Kotlin"
   ],
   "langues": [
     { "langue": "Français", "niveau": "Lu, écrit et parlé" },
@@ -45,8 +44,15 @@
           "date": "depuis 3 mois",
           "points": [
             "De la maquette au développement, mise en production et interventions après mise en production.",
-            "AMD — world-association.org · IIRCF — iicbt-institute.org · Secours International — international-relief.org · AIGDD — iamdd-international.org · WLC — worldleaderscollege.org · BIID — ioid-international.org.",
             "Prise en charge des enjeux techniques propres à des plateformes à portée internationale."
+          ],
+          "sites": [
+            { "abbr": "AMD", "url": "world-association.org" },
+            { "abbr": "IIRCF", "url": "iicbt-institute.org" },
+            { "abbr": "Secours Int.", "url": "international-relief.org" },
+            { "abbr": "AIGDD", "url": "iamdd-international.org" },
+            { "abbr": "WLC", "url": "worldleaderscollege.org" },
+            { "abbr": "BIID", "url": "ioid-international.org" }
           ]
         },
         {
