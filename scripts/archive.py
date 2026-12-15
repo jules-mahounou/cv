@@ -33,11 +33,18 @@ def main():
         for src, out in targets():
             out.parent.mkdir(parents=True, exist_ok=True)
             page = browser.new_page()
+            # DOM prêt suffit : la pagination (paginate.js) s'exécute aussitôt,
+            # sans attendre l'événement "load". On ne bloque donc pas sur un
+            # logo externe lent — s'il n'arrive pas, onerror le masque.
             try:
-                page.goto(src.as_uri(), wait_until="networkidle", timeout=60000)
+                page.goto(src.as_uri(), wait_until="domcontentloaded", timeout=60000)
             except Exception:
-                page.goto(src.as_uri(), timeout=60000)
-            page.wait_for_timeout(1000)          # laisse le JS + les logos finir
+                pass
+            try:
+                page.wait_for_load_state("networkidle", timeout=8000)  # laisse les logos finir si possible
+            except Exception:
+                pass
+            page.wait_for_timeout(1500)          # marge pour la mise en page + images
             page.emulate_media(media="print")
             page.pdf(path=str(out), format="A4", print_background=True, margin=MARGIN)
             page.close()
