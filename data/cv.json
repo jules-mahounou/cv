@@ -56,25 +56,24 @@
           ]
         },
         {
-          "titre": "Identité visuelle & maquettes — Association Mondiale pour le Développement",
-          "date": "mai 2026",
+          "titre": "Refonte d'iMSCP en plateforme d'hébergement complète — Arobase360",
+          "date": "en cours",
           "points": [
-            "Conception des assets, logos et illustrations, et proposition de deux maquettes au design sobre et épuré."
+            "Redesign complet (UI/UX) et extension des fonctionnalités d'iMSCP pour Arobase360, filiale de DATA Technologies.",
+            "Transformation en système d'hébergement de bout en bout : de l'achat du service à la gestion des VPS, du DNS et de l'infrastructure."
+          ],
+          "sites": [
+            { "abbr": "Arobase360", "url": "arobase360.com" }
           ]
         },
         {
-          "titre": "Développeur & designer — refonte d'iMSCP",
-          "date": "févr. 2026",
-          "points": [
-            "Conception et développement de la maquette UI/UX.",
-            "Coordination de l'intégration du nouveau design dans l'architecture modulaire d'iMSCP."
-          ]
-        },
-        {
-          "titre": "Refonte visuelle — plateforme du FGA Bénin",
+          "titre": "Conception & développement de la plateforme du FGA Bénin",
           "date": "janv. 2026",
           "points": [
-            "Proposition d'une maquette au design plus moderne, mobile-first."
+            "De la maquette au design, puis conception et développement de l'intégralité de la nouvelle plateforme."
+          ],
+          "sites": [
+            { "abbr": "FGA Bénin", "url": "fga.bj" }
           ]
         },
         {
@@ -109,25 +108,12 @@
           ]
         },
         {
-          "titre": "Plan de campagne digitale sur XoboEvent",
-          "date": "mars 2025",
-          "points": [
-            "Proposition d'une interface « J'Y SERAI » sur la plateforme.",
-            "Exportation des données collectées aux autorités."
-          ]
-        },
-        {
           "titre": "Paramétrage réseau des portiques / APIs — KALITAT",
           "date": "2024",
           "points": [
             "Mise en place des endpoints CRUD de vérification et de validation des tickets, badges et cartes électroniques.",
             "Déploiement des APIs sur les matériels tourniquets."
           ]
-        },
-        {
-          "titre": "Collaboration Kkiapay — application mobile",
-          "date": "mars 2026",
-          "points": []
         },
         {
           "titre": "Consultant — projet 100c CLOUD v10 (AILC, Ndjamena, Tchad)",
