@@ -106,6 +106,7 @@ def build():
     data_json = json.dumps(pieces, ensure_ascii=False).replace("</", "<\\/")
 
     stamp = datetime.date.today().isoformat()
+    ver = datetime.datetime.now().strftime("%Y%m%d%H%M%S")   # anti-cache CSS/JS
     full_name = "%s %s" % (cv["nom"], cv["prenoms"])
     desc = "Curriculum Vitæ de %s — %s." % (full_name, ", ".join(cv.get("competences", []))[:120] or "Développeur & designer")
     kw = ", ".join(cv.get("competences", []) + cv.get("langages", []) + [full_name, "CV", "Bénin", "développeur", "designer"])
@@ -156,7 +157,7 @@ def build():
 }}
 </script>
 <!-- Généré par build.py le {stamp} — éditer data/cv.json, pas ce fichier -->
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ver}">
 </head>
 <body>
 <div class="toolbar">
@@ -167,12 +168,12 @@ def build():
 </div>
 <div class="doc" id="doc"></div>
 <script id="cv-data" type="application/json">{data}</script>
-<script src="assets/js/paginate.js"></script>
-<script src="assets/js/download.js"></script>
+<script src="assets/js/paginate.js?v={ver}"></script>
+<script src="assets/js/download.js?v={ver}"></script>
 </body>
 </html>
 """.format(name=esc(full_name), desc=esc(desc), kw=esc(kw), url=SITE_URL,
-           nom=esc(cv["nom"]), prenoms=esc(cv["prenoms"]), stamp=stamp, data=data_json)
+           nom=esc(cv["nom"]), prenoms=esc(cv["prenoms"]), stamp=stamp, ver=ver, data=data_json)
 
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(doc)
